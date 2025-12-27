@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: The French Terroir | WINE MASTERCLASS</title>
+    
+    <!-- External Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 'Allura' for signature, 'Shippori Mincho', 'Zen Kaku Gothic New', 'Playfair Display' -->
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Allura&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Design System Configuration: Tricolour Edition -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        french: {
+                            blue: '#002654',  // Official Dark Blue
+                            red: '#ED2939',   // Official Red
+                            white: '#FFFFFF',
+                            royal: '#0055A4', // Lighter Royal Blue for UI
+                        },
+                        wine: {
+                            light: '#e85d75',
+                            DEFAULT: '#b3001b',
+                            dark: '#722F37',
+                        },
+                        gold: {
+                            light: '#f7e7ce',
+                            DEFAULT: '#C5A059',
+                            dark: '#997b3d',
+                        },
+                    },
+                    fontFamily: {
+                        serif: ['"Shippori Mincho"', '"Playfair Display"', 'serif'],
+                        sans: ['"Zen Kaku Gothic New"', 'sans-serif'],
+                        script: ['"Allura"', 'cursive'], // Signature Font
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 1s ease-out',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        .tricolour-bar {
+            height: 4px;
+            background: linear-gradient(90deg, #0055A4 33%, #FFFFFF 33%, #FFFFFF 66%, #ED2939 66%);
+            width: 60px;
+        }
+        
+        .tricolour-border-top {
+            border-top: 4px solid;
+            border-image: linear-gradient(to right, #0055A4 33%, #FFFFFF 33%, #FFFFFF 66%, #ED2939 66%) 1;
+        }
+
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 100;
+        }
+        #progress-bar {
+            height: 100%;
+            background: #ED2939;
+            width: 0%;
+            transition: width 0.1s;
+            box-shadow: 0 0 10px rgba(237, 41, 57, 0.5);
+        }
+
+        .wine-card {
+            transition: all 0.3s ease;
+        }
+        .wine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 38, 84, 0.1);
+        }
+
+        .nav-dot.active {
+            background-color: #0055A4 !important;
+            transform: scale(1.3);
+        }
+
+        .drop-cap::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            margin-right: 0.5rem;
+            line-height: 0.8;
+            color: #0055A4;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0055A4; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ED2939; 
+        }
+
+        .btn-return {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1.5rem;
+            background-color: white;
+            border: 2px solid #0055A4;
+            color: #0055A4;
+            font-weight: bold;
+            border-radius: 9999px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .btn-return:hover {
+            background-color: #0055A4;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Glossary Term Styling --- */
+        .term-trigger {
+            cursor: pointer;
+            border-bottom: 2px dashed #0055A4;
+            color: #0055A4;
+            font-weight: 600;
+            transition: all 0.2s;
+            position: relative;
+            white-space: nowrap;
+            padding-bottom: 1px;
+        }
+        .term-trigger:hover, .term-trigger:active {
+            background-color: #0055A4;
+            color: white;
+            border-bottom: 2px solid #ED2939;
+        }
+
+        /* Top Bar Tooltip Styling */
+        #glossary-tooltip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 4px solid #0055A4;
+            padding: 1rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 9999; /* Highest priority */
+            display: none;
+            transform: translateY(-100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            gap: 2rem;
+        }
+        
+        #glossary-tooltip.active {
+            display: flex;
+            transform: translateY(0);
+        }
+
+        /* Map Button Styling */
+        .map-btn {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border: 2px solid #0055A4;
+            color: #0055A4;
+            font-family: 'Shippori Mincho', serif;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+            white-space: nowrap;
+        }
+        .map-btn:hover {
+            background-color: #0055A4;
+            color: white;
+            border-color: #ED2939;
+            transform: translate(-50%, -60%) scale(1.1);
+            z-index: 20;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+        .map-label {
+            position: absolute;
+            font-size: 0.75rem;
+            color: #9CA3AF;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        /* Mobile responsive tooltip */
+        @media (max-width: 768px) {
+            #glossary-tooltip {
+                flex-direction: column;
+                padding: 1.5rem 1rem;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            .map-container {
+                height: 500px; /* Force height on mobile */
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Brand Header (Floating Signature) -->
+    <div class="absolute top-0 left-0 w-full z-50 py-8 flex justify-center items-center pointer-events-none">
+        <div class="pointer-events-auto">
+            <div class="font-script text-5xl md:text-7xl text-french-blue drop-shadow-xl leading-none" style="text-shadow: 0px 0px 15px rgba(255, 255, 255, 1), 0px 0px 5px rgba(255, 255, 255, 0.8);">
+                Tsuyoshi Satomi
+            </div>
+        </div>
+    </div>
+
+    <!-- Glossary Tooltip Element (Dual Audio Buttons) -->
+    <div id="glossary-tooltip" class="tricolour-border-top">
+        <div class="flex flex-col items-center md:items-start min-w-[200px]">
+            <div class="flex items-center gap-3">
+                <h4 id="tooltip-term" class="font-serif font-bold text-2xl text-french-blue">Term</h4>
+                <button id="tooltip-audio-term-btn" class="w-8 h-8 flex items-center justify-center rounded-full bg-french-blue text-white hover:bg-blue-700 transition-colors shadow-md" title="フランス語発音">
+                    <i class="fas fa-comment"></i>
+                </button>
+            </div>
+            <div id="tooltip-reading" class="text-sm text-gray-500 font-mono italic">Reading</div>
+        </div>
+        
+        <div class="h-8 w-px bg-gray-300 hidden md:block mx-4"></div>
+        
+        <div class="flex-1">
+            <div class="flex items-start gap-2">
+                <button id="tooltip-audio-desc-btn" class="mt-1 w-6 h-6 flex-shrink-0 flex items-center justify-center rounded-full bg-french-red text-white hover:bg-red-700 transition-colors shadow-md" title="解説読み上げ">
+                    <i class="fas fa-volume-up text-xs"></i>
+                </button>
+                <p id="tooltip-desc" class="text-base text-gray-800 font-medium max-w-2xl leading-relaxed">Description goes here.</p>
+            </div>
+        </div>
+
+        <button onclick="closeTooltip()" class="absolute top-2 right-4 text-gray-400 hover:text-french-blue text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Quiz Feedback Modal -->
+    <div id="quiz-feedback-modal" class="fixed inset-0 bg-black/60 z-[10000] hidden flex items-center justify-center p-4 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white max-w-lg w-full shadow-2xl rounded-sm border-t-8 border-french-blue animate-fade-in-up transform transition-all relative overflow-hidden">
+            <div class="p-8">
+                <h4 id="quiz-feedback-title" class="font-serif font-bold text-2xl mb-2 text-center">Title</h4>
+                <div class="w-16 h-1 mx-auto bg-gray-200 mb-6"></div>
+                <div id="quiz-feedback-content" class="text-gray-700 mb-8 leading-relaxed text-center">Explanation</div>
+                <button onclick="nextQuestion()" class="w-full py-4 bg-french-blue text-white font-bold tracking-[0.2em] hover:bg-french-red transition-all shadow-lg text-sm uppercase">
+                    Question Suivante <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 right-0 h-screen w-16 bg-white border-l border-gray-100 z-40 hidden md:flex flex-col items-center py-8 shadow-lg transition-transform duration-300" id="side-nav">
+        <div class="mb-8 text-french-blue font-bold font-serif writing-vertical text-xl tracking-widest">目次</div>
+        <div class="flex-1 flex flex-col justify-center space-y-8">
+            <a href="#intro" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Introduction"></a>
+            <a href="#bordeaux" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Bordeaux"></a>
+            <a href="#bourgogne" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Bourgogne"></a>
+            <a href="#champagne" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Champagne"></a>
+            <a href="#rhone" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Rhône"></a>
+            <a href="#loire-alsace" class="nav-dot w-3 h-3 rounded-full bg-gray-200 hover:bg-french-blue transition-colors" title="Loire & Alsace"></a>
+            <a href="#exam" class="nav-dot w-4 h-4 rounded-full border-2 border-french-red bg-white hover:bg-french-red transition-colors" title="Final Exam"></a>
+        </div>
+        <div class="mt-auto text-xs text-french-blue font-serif">Top</div>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="fixed bottom-6 right-6 md:hidden z-50 bg-french-blue text-white w-12 h-12 rounded-full shadow-xl flex items-center justify-center border-2 border-white">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <header class="relative w-full h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background with French Tricolour Gradient -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center"></div>
+        <!-- Adjusted Gradient to be more visible but elegant -->
+        <div class="absolute inset-0 bg-gradient-to-r from-french-blue/80 via-white/40 to-french-red/80 mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-white/20"></div>
+        
+        <!-- Increased top padding (pt-48) to avoid overlap with floating signature -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in-up pt-48">
+            
+            <!-- Grouped Title and Flag -->
+            <div class="inline-flex flex-col items-center mb-6">
+                <p class="text-french-blue tracking-[0.3em] uppercase text-sm font-sans font-bold shadow-sm bg-white/80 inline-block px-2 mb-0">Wine Masterclass Module 2</p>
+                
+                <!-- French Flag matching the text width (w-full relative to flex item) -->
+                <div class="flex w-full h-3 mt-1 shadow-md border border-white/20">
+                    <div class="w-1/3 h-full bg-french-blue"></div>
+                    <div class="w-1/3 h-full bg-white"></div>
+                    <div class="w-1/3 h-full bg-french-red"></div>
+                </div>
+            </div>
+
+            <h1 class="text-6xl md:text-8xl font-serif mb-6 leading-tight text-french-blue drop-shadow-lg" style="text-shadow: 2px 2px 0px rgba(255,255,255,0.5);">
+                The French<br><span class="italic text-french-red">Terroir</span>
+            </h1>
+            
+            <div class="bg-white/90 p-8 rounded-sm shadow-xl max-w-2xl mx-auto mb-10 border-t-4 border-french-blue">
+                <p class="text-lg md:text-xl font-light text-french-blue leading-relaxed">
+                    <span class="font-serif italic font-bold text-2xl block mb-4">Bonjour, Mon Ami.</span>
+                    さあ、<b>「秩序と論理」</b>を携えて、<br>
+                    このワイン界最大の迷宮「フランス」を紐解いていこうではありませんか。<br>
+                    全てには理由があり、全てには秩序があるのです。
+                </p>
+            </div>
+
+            <a href="#intro" class="inline-block px-10 py-4 bg-french-blue text-white hover:bg-french-red transition-all duration-300 font-serif tracking-widest uppercase text-sm shadow-lg rounded-sm border border-white/20">
+                Begin the Investigation
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:pr-20 bg-white">
+
+        <!-- INTRO -->
+        <section id="intro" class="mb-24 scroll-mt-24">
+            <!-- REVISED LAYOUT: Stacked vertically -->
+            <div class="flex flex-col gap-12">
+                
+                <!-- 1. Text Section (La Loi & La Terre) -->
+                <div class="w-full">
+                    <h2 class="text-4xl font-serif text-french-blue mb-4">La Loi & La Terre<br><span class="text-lg text-french-red font-sans">法と大地の哲学</span></h2>
+                    <div class="tricolour-bar mb-6"></div>
+                    <p class="text-gray-600 mb-4 text-justify leading-relaxed max-w-4xl">
+                        フランスワインを理解する鍵、それは<b>「秩序と方法（Ordre et Méthode）」</b>です。
+                        1935年に制定された<span class="term-trigger" data-term="AOC">AOC</span>は、単なる法律ではありません。「場所が味を決める」という<span class="term-trigger" data-term="Terroir">Terroir</span>の概念の法的証明書なのです。<br>
+                        なぜこの畑でこのブドウなのか？ 気候、土壌、歴史...全ての要素が複雑に絡み合い、一つの「必然」を導き出しています。
+                    </p>
+                </div>
+
+                <!-- 2. Details Section (Pyramid & Climates) - Changed to Vertical Stack on all screens -->
+                <div class="w-full grid grid-cols-1 gap-8">
+                    <!-- Expanded A.O.C. Hierarchy -->
+                    <div class="bg-gray-50 p-8 shadow-md border-t-4 border-french-blue rounded-sm wine-card w-full">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-gavel text-3xl text-french-blue mr-3"></i>
+                            <h3 class="text-2xl font-serif font-bold text-french-blue">The Pyramid of Quality</h3>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                            EU法とフランス法の二重構造ですが、本質は<b>「地理的範囲の限定」</b>と<b>「個性の保証」</b>です。
+                        </p>
+                        <ul class="space-y-4 text-sm">
+                            <li class="pl-4 border-l-2 border-gray-300">
+                                <strong class="text-gray-600 block text-base"><span class="term-trigger" data-term="VinDeFrance">Vin de France</span> (旧 Vin de Table)</strong>
+                                <span class="text-gray-500">最も自由なカテゴリー。フランス全土のブドウをブレンド可能。品種名やヴィンテージの表記も許されていますが、産地の個性（テロワール）の表現は求められません。</span>
+                            </li>
+                            <li class="pl-4 border-l-2 border-french-blue">
+                                <strong class="text-french-blue block text-base"><span class="term-trigger" data-term="IGP">I.G.P.</span> (<span class="term-trigger" data-term="IndicationGeographiqueProtegee">Indication Géographique Protégée</span>)</strong>
+                                <span class="text-gray-600">「地理的表示保護」。旧Vin de Pays。ある程度の広域エリア（例：Pays d'Oc）を指定。AOCよりも収量制限や品種規定が緩やかで、生産者の創造性が発揮されやすいカテゴリーです。</span>
+                            </li>
+                            <li class="pl-4 border-l-4 border-french-red bg-white py-2 pr-2 shadow-sm">
+                                <strong class="text-french-red block text-lg"><span class="term-trigger" data-term="AOC">A.O.C.</span> / <span class="term-trigger" data-term="AOP">A.O.P.</span> (<span class="term-trigger" data-term="AppellationDOrigineControlee">Appellation d'Origine Contrôlée</span>)</strong>
+                                <span class="text-gray-700">「原産地統制名称」。頂点に位置するカテゴリー。区画、品種、栽培法（剪定、植樹密度）、最大収量、醸造法、アルコール度数まで厳格に規定されます。その目的は、その土地固有のスタイルである<b>「<span class="term-trigger" data-term="Typicite">Typicité</span> (ティピシテ: 典型性)」</b>を守ることです。</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Expanded Climates -->
+                    <div class="bg-gray-50 p-8 shadow-md border-t-4 border-french-red rounded-sm wine-card w-full">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-cloud-sun-rain text-3xl text-french-red mr-3"></i>
+                            <h3 class="text-2xl font-serif font-bold text-french-red">The 3 Major Climates</h3>
+                        </div>
+                        <p class="text-sm text-gray-700 mb-4 leading-relaxed">
+                            フランスは「六角形（L'Hexagone）」の国土の中に、ワイン栽培の限界北限と南限を含み、3つの主要な気候が交差する稀有な土地です。
+                        </p>
+                        <div class="grid grid-cols-1 gap-4 text-sm">
+                            <div class="bg-white p-4 border border-blue-100">
+                                <strong class="text-french-blue block mb-2 border-b border-blue-200 pb-1">Oceanic (海洋性)</strong>
+                                <ul class="list-disc list-inside text-xs text-gray-500 space-y-1">
+                                    <li>湿度が高く、降雨量が多い。気温差が少なく、冬は穏やか。</li>
+                                    <li><b>影響:</b> ブドウの成熟期間が長いが、カビのリスクがある。</li>
+                                    <li><b>産地:</b> Bordeaux, Loire (西部)</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 border border-blue-100">
+                                <strong class="text-french-blue block mb-2 border-b border-blue-200 pb-1">Continental (大陸性)</strong>
+                                <ul class="list-disc list-inside text-xs text-gray-500 space-y-1">
+                                    <li>夏は暑く、冬は厳しい寒さ。昼夜の寒暖差（Diurnal Range）が大きい。</li>
+                                    <li><b>影響:</b> 酸を保持しながら糖度が上がる。春の霜害リスクが高い。</li>
+                                    <li><b>産地:</b> Bourgogne, Champagne, Alsace</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 border border-blue-100">
+                                <strong class="text-french-blue block mb-2 border-b border-blue-200 pb-1">Mediterranean (地中海性)</strong>
+                                <ul class="list-disc list-inside text-xs text-gray-500 space-y-1">
+                                    <li>夏は高温乾燥、日照量が豊富。冬は温暖で雨が多い。</li>
+                                    <li><b>影響:</b> 糖度が上がりやすく、アルコール度数が高い。病害リスクは低い。</li>
+                                    <li><b>産地:</b> Rhône (南部), Provence, Languedoc</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MAP EXPLORER: INTUITIVE GEOGRAPHICAL LAYOUT -->
+        <section id="map-explorer" class="mb-32">
+            <div class="text-center mb-12">
+                <span class="text-french-red text-xs font-bold tracking-widest uppercase">Navigation</span>
+                <h2 class="text-3xl font-serif text-french-blue mt-2">Carte de France Viticole</h2>
+                <div class="w-12 h-1 bg-french-red mx-auto mt-4"></div>
+                <p class="text-gray-500 mt-4 text-sm">パリを起点に、各産地の位置関係を把握することがテロワール理解の第一歩です。</p>
+            </div>
+            
+            <!-- Map Container: Fixed Aspect Ratio & Relative Positioning -->
+            <div class="relative w-full max-w-5xl mx-auto bg-blue-50/30 rounded-xl border border-blue-100 shadow-xl overflow-hidden map-container h-[600px] md:h-[700px]">
+                
+                <!-- Geographical Context Labels -->
+                <div class="map-label top-4 left-4">UK (Angletrre)</div>
+                <div class="map-label top-4 right-10">BELGIQUE / ALLEMAGNE</div>
+                <div class="map-label bottom-1/2 left-2 -rotate-90 text-french-blue/20 text-lg">OCÉAN ATLANTIQUE</div>
+                <div class="map-label top-1/2 right-2 rotate-90">SUISSE</div>
+                <div class="map-label bottom-1/4 right-2 rotate-90">ITALIE</div>
+                <div class="map-label bottom-2 left-10">ESPAGNE</div>
+                <div class="map-label bottom-2 right-1/3 text-blue-400/50">MER MÉDITERRANÉE</div>
+
+                <!-- PARIS MARKER (Reference Point) -->
+                <div class="absolute top-[25%] left-[50%] -translate-x-1/2 flex flex-col items-center z-0">
+                    <div class="w-4 h-4 bg-french-blue rounded-full border-2 border-white shadow-md"></div>
+                    <span class="text-xs font-bold text-french-blue mt-1">PARIS</span>
+                </div>
+
+                <!-- Region Buttons (Absolute Positioning) -->
+                
+                <!-- Champagne: North-East of Paris -->
+                <button onclick="scrollToSection('champagne')" class="map-btn" style="top: 20%; left: 65%;">
+                    <i class="fas fa-glass-cheers mr-1"></i> Champagne
+                </button>
+
+                <!-- Alsace: Far East, German Border -->
+                <button onclick="scrollToSection('loire-alsace')" class="map-btn" style="top: 25%; left: 85%;">
+                    <i class="fas fa-wine-bottle mr-1"></i> Alsace
+                </button>
+
+                <!-- Loire: West/South-West of Paris -->
+                <button onclick="scrollToSection('loire-alsace')" class="map-btn" style="top: 35%; left: 30%;">
+                    <i class="fab fa-fort-awesome mr-1"></i> Val de Loire
+                </button>
+
+                <!-- Bourgogne: South-East of Paris -->
+                <button onclick="scrollToSection('bourgogne')" class="map-btn bg-french-red text-white border-french-red hover:bg-white hover:text-french-red" style="top: 45%; left: 68%;">
+                    <i class="fas fa-crosshairs mr-1"></i> Bourgogne
+                </button>
+
+                <!-- Jura & Savoie: East of Bourgogne -->
+                <button onclick="scrollToSection('south')" class="map-btn text-xs py-1 px-2" style="top: 50%; left: 85%;">
+                    Jura / Savoie
+                </button>
+
+                <!-- Bordeaux: South-West Coast -->
+                <button onclick="scrollToSection('bordeaux')" class="map-btn bg-french-blue text-white border-french-blue hover:bg-white hover:text-french-blue" style="top: 65%; left: 25%;">
+                    <i class="fas fa-chess-rook mr-1"></i> Bordeaux
+                </button>
+
+                <!-- Rhone: South, below Bourgogne -->
+                <button onclick="scrollToSection('rhone')" class="map-btn" style="top: 70%; left: 72%;">
+                    <i class="fas fa-water mr-1"></i> Vallée du Rhône
+                </button>
+
+                <!-- South: Mediterranean Coast -->
+                <button onclick="scrollToSection('south')" class="map-btn" style="top: 88%; left: 60%;">
+                    <i class="fas fa-sun mr-1"></i> Provence / Languedoc
+                </button>
+
+                <!-- Connecting Lines (Visual Aid) -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-20" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Seine (approx) -->
+                    <path d="M 650 250 Q 500 250 400 150" stroke="#0055A4" stroke-width="2" fill="none" /> 
+                    <!-- Loire (approx) -->
+                    <path d="M 500 500 Q 400 350 200 350" stroke="#0055A4" stroke-width="2" fill="none" />
+                    <!-- Garonne (approx) -->
+                    <path d="M 250 650 Q 300 550 400 600" stroke="#0055A4" stroke-width="2" fill="none" />
+                    <!-- Rhone (approx) -->
+                    <path d="M 700 450 L 700 850" stroke="#0055A4" stroke-width="2" fill="none" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- CHAPTER 1: BORDEAUX -->
+        <section id="bordeaux" class="mb-32 scroll-mt-24">
+            <div class="flex items-center mb-8">
+                <span class="text-5xl font-serif text-french-blue/20 font-bold mr-4">01</span>
+                <div>
+                    <h2 class="text-4xl font-serif text-french-blue">Bordeaux</h2>
+                    <p class="text-french-red uppercase tracking-widest text-sm">L'Art de l'Assemblage</p>
+                </div>
+            </div>
+            
+            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed text-justify">
+                モナミ、ボルドーとは「ブレンドの芸術」です。なぜ単一品種ではないのか？ それはリスクヘッジであり、完成度への飽くなき探求です。
+                大西洋の気まぐれな気候（海洋性気候）により、年によってはカベルネが完熟しない、あるいはメルロが熟しすぎる...そんな不確実性を、異なる品種を混ぜ合わせる<span class="term-trigger" data-term="Assemblage">Assemblage</span>によって補い合い、完璧なバランスへと昇華させるのです。
+                ジロンド川を境にした「左岸」と「右岸」。この違いを見極めることが捜査の第一歩です。
+            </p>
+
+            <div class="grid grid-cols-1 gap-12 mb-12">
+                <!-- Left Bank -->
+                <div class="bg-white border border-gray-200 p-8 relative overflow-hidden group shadow-lg hover:border-french-blue transition-colors rounded-sm w-full">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-100 rounded-bl-full -mr-12 -mt-12 group-hover:bg-french-blue group-hover:scale-150 transition-all duration-500"></div>
+                    <h3 class="text-2xl font-serif mb-4 relative z-10 text-french-blue">Rive Gauche <span class="text-sm font-sans text-gray-500 block">Médoc, Graves</span></h3>
+                    <p class="text-gray-600 mb-6 relative z-10 drop-cap text-justify text-sm">
+                        左岸（Médoc, Graves）の真髄は、氷河期にピレネー山脈から運ばれた<b>「ギュンツ氷期の砂利 (<span class="term-trigger" data-term="Graves">Graves</span>)」</b>にあります。
+                        この砂利は、昼間の太陽熱を蓄え夜間に放出する「蓄熱効果」を持ちます。これにより、晩熟で湿気を嫌う<span class="term-trigger" data-term="CabernetSauvignon">Cabernet Sauvignon</span>が、冷涼なボルドーでも完熟することが可能になるのです。
+                        また、砂利層は数メートルの深さに及び、驚異的な排水性を発揮します。ブドウの根は水を求めて地中深く、粘土や石灰質の下層土まで伸び、複雑なミネラルを吸い上げます。
+                        Pauillacの力強さ、Margauxの優美さ、Saint-Julienの均衡...これらは全て、砂利の深さと下層土の配合比率によって決定づけられています。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded text-sm relative z-10 border-l-4 border-french-blue">
+                        <strong class="text-french-blue">Key Appellations:</strong>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-2 py-1 bg-white border border-gray-200" title="力強く長熟">Pauillac</span>
+                            <span class="px-2 py-1 bg-white border border-gray-200" title="エレガントで芳香豊か">Margaux</span>
+                            <span class="px-2 py-1 bg-white border border-gray-200" title="スモーキーな赤と白">Pessac-Léognan</span>
+                            <span class="px-2 py-1 bg-white border border-gray-200" title="世界最高峰の貴腐ワイン">Sauternes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Bank -->
+                <div class="bg-white border border-gray-200 p-8 relative overflow-hidden group shadow-lg hover:border-french-red transition-colors rounded-sm w-full">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-gray-100 rounded-bl-full -mr-12 -mt-12 group-hover:bg-french-red group-hover:scale-150 transition-all duration-500"></div>
+                    <h3 class="text-2xl font-serif mb-4 relative z-10 text-french-red">Rive Droite <span class="text-sm font-sans text-gray-500 block">Saint-Émilion, Pomerol</span></h3>
+                    <p class="text-gray-600 mb-6 relative z-10 drop-cap text-justify text-sm">
+                        一方、ドルドーニュ川右岸。ここでは土壌が<b>「冷たい粘土 (<span class="term-trigger" data-term="Argile">Argile</span>)」</b>と石灰質主体へと変わります。
+                        粘土は保水力が高く、地温が上がりにくい。これは早熟な<span class="term-trigger" data-term="Merlot">Merlot</span>にとって理想的です。カベルネでは熟しませんが、メルロなら過熟を防ぎつつ、ゆっくりと糖度を上げることができます。
+                        特筆すべきはPomerolの一部の土壌にある<b>「<span class="term-trigger" data-term="CrassedeFer">Crasse de Fer</span> (酸化鉄)」</b>の層です。これがワインにトリュフ、スミレ、ジビエのような官能的で妖艶な香りを与え、世界中の愛好家を熱狂させるのです。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded text-sm relative z-10 border-l-4 border-french-red">
+                        <strong class="text-french-red">Key Appellations:</strong>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-2 py-1 bg-white border border-gray-200">Saint-Émilion GC</span>
+                            <span class="px-2 py-1 bg-white border border-gray-200" title="格付けなしの実力主義">Pomerol</span>
+                            <span class="px-2 py-1 bg-white border border-gray-200">Fronsac</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1855 Classification Database -->
+            <div class="bg-white text-gray-800 p-8 rounded-sm shadow-lg mb-12 border-t-4 border-french-blue border-x border-b border-gray-200">
+                <div class="flex justify-between items-end mb-6 border-b border-gray-200 pb-4">
+                    <h3 class="text-2xl font-serif text-french-blue">Classification Officielle de 1855</h3>
+                    <div class="text-xs text-gray-500">ナポレオン3世の命により制定された不変の序列。</div>
+                </div>
+                <!-- Filters -->
+                <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+                    <button onclick="filterMedoc('all')" class="px-4 py-1 border border-french-blue bg-french-blue text-white hover:bg-french-blue hover:text-white transition text-sm active-filter shadow-sm">All</button>
+                    <button onclick="filterMedoc('1st')" class="px-4 py-1 border border-french-blue/30 text-french-blue hover:border-french-blue hover:bg-blue-50 transition text-sm">1ers Crus</button>
+                    <button onclick="filterMedoc('2nd')" class="px-4 py-1 border border-french-blue/30 text-french-blue hover:border-french-blue hover:bg-blue-50 transition text-sm">2èmes Crus</button>
+                    <button onclick="filterMedoc('3rd')" class="px-4 py-1 border border-french-blue/30 text-french-blue hover:border-french-blue hover:bg-blue-50 transition text-sm">3èmes Crus</button>
+                    <button onclick="filterMedoc('4th')" class="px-4 py-1 border border-french-blue/30 text-french-blue hover:border-french-blue hover:bg-blue-50 transition text-sm">4èmes Crus</button>
+                    <button onclick="filterMedoc('5th')" class="px-4 py-1 border border-french-blue/30 text-french-blue hover:border-french-blue hover:bg-blue-50 transition text-sm">5èmes Crus</button>
+                </div>
+                <div id="medoc-list" class="h-80 overflow-y-auto pr-2 space-y-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <div class="text-center py-6">
+                <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2: BOURGOGNE -->
+        <section id="bourgogne" class="mb-32 scroll-mt-24">
+            <div class="flex items-center mb-8">
+                <span class="text-5xl font-serif text-french-blue/20 font-bold mr-4">02</span>
+                <div>
+                    <h2 class="text-4xl font-serif text-french-blue">Bourgogne</h2>
+                    <p class="text-gold uppercase tracking-widest text-sm">La Voix du Terroir</p>
+                </div>
+            </div>
+
+            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed text-justify">
+                ボルドーが「足し算の芸術」なら、ブルゴーニュは「引き算の美学」、あるいは「純粋性の追求」です。
+                赤は<span class="term-trigger" data-term="PinotNoir">Pinot Noir</span>、白は<span class="term-trigger" data-term="Chardonnay">Chardonnay</span>。ほぼ単一品種で造られるため、味わいの違いはブドウ品種ではなく、土地そのもの（Terroir）の違いとしてダイレクトに表現されます。
+                「神はカベルネ・ソーヴィニヨンを創り、悪魔はピノ・ノワールを創った」...その難解さと魅力を解明しましょう。
+            </p>
+
+            <div class="bg-white border-l-4 border-gold p-8 mb-8 shadow-md">
+                <h3 class="text-xl font-serif font-bold mb-2 text-french-blue">Climat (クリマ) と Lieu-dit (リュー・ディ)</h3>
+                <p class="text-gray-700 text-sm text-justify">
+                    ここでは畑の区画を<span class="term-trigger" data-term="Climat">Climat</span>と呼び、2015年にユネスコ世界遺産に登録されました。
+                    約2億年前のジュラ紀、ここは浅い海でした。その後の地殻変動で地層が隆起・断裂し、複雑なモザイク状の土壌が形成されました。
+                    断層（Fault）一つ隔てただけで、土壌の年代が数千万年ズレることもあります。同じ村、隣り合う畑でも、土壌の深さ、日照角度、水はけが全く異なる...これが、あの複雑怪奇な格付け（Grand Cru vs Premier Cru vs Village）の科学的根拠なのです。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 mb-12">
+                <div>
+                    <h3 class="text-xl font-serif text-french-blue mb-4 border-b border-gray-200 pb-2">Géologie: Jurassic Park</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed text-justify">
+                        鍵を握るのは、<b>泥灰土 (<span class="term-trigger" data-term="Marne">Marne</span>)</b> と <b>石灰岩 (<span class="term-trigger" data-term="Calcaire">Calcaire</span>)</b> の比率です。
+                        <br><br>
+                        <b>Côte de Nuits (北側):</b> ここでは「バジョシアン階 (Bajocian)」などの硬質な石灰岩が表土近くに露出しています。この厳しい環境が、ピノ・ノワールに鋼のような骨格と、深遠なフィネスを与えます。
+                        <br><br>
+                        <b>Côte de Beaune (南側):</b> 「オックスフォーディアン階 (Oxfordian)」の泥灰土（粘土と石灰の混合物）が多くなります。保水性が増すことで、シャルドネにふくよかさ、リッチな果実味、そしてヘーゼルナッツのような油分を与えます。
+                        <br><br>
+                        また、丘陵の斜面（Coteau）の中腹が最も日当たりと水はけが良く、ここにGrand Cruが集中しています。裾野や頂上はVillageクラスとなります。
+                    </p>
+                    <div class="space-y-4 mt-6">
+                        <div class="bg-gray-50 p-4 border-l-2 border-french-red">
+                            <h4 class="font-bold text-french-red text-sm">1. Chablis: The Kimmeridgian</h4>
+                            <p class="text-xs text-gray-600">パリ盆地の縁。土壌は「キメリジャン」。小さな牡蠣の化石 (<span class="term-trigger" data-term="ExogyraVirgula">Exogyra Virgula</span>) が大量に含まれ、ワインに鋭い酸とヨード（海）の香りを与えます。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 border-l-2 border-french-red">
+                            <h4 class="font-bold text-french-red text-sm">2. Côte de Nuits: Red Kingdom</h4>
+                            <p class="text-xs text-gray-600">Gevrey-Chambertin（力強さ）、Chambolle-Musigny（優雅さ）、Vosne-Romanée（完璧な調和）。それぞれの村が明確な個性を持っています。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Grand Cru & Premier Cru Lookup (UPDATED) -->
+                <div class="flex flex-col h-full w-full">
+                    <div class="bg-french-blue/5 p-6 rounded border border-french-blue/20 flex-1">
+                        <h3 class="text-xl font-serif text-french-blue mb-4">Grands Crus & 1ers Crus</h3>
+                        <p class="text-xs text-gray-500 mb-4">ブルゴーニュの頂点に君臨するクリマのデータベース。特級(Grand Cru)と主要な1級(Premier Cru)を網羅。</p>
+                        <input type="text" id="gc-search" onkeyup="searchBurgundy()" placeholder="Recherche (e.g., Montrachet, Amoureuses)..." class="w-full p-2 mb-4 border border-gray-300 rounded focus:border-french-blue focus:outline-none">
+                        <div id="gc-list" class="h-80 overflow-y-auto text-sm space-y-1"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center py-6">
+                <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 3: CHAMPAGNE -->
+        <section id="champagne" class="mb-32 scroll-mt-24">
+            <div class="flex items-center mb-8">
+                <span class="text-5xl font-serif text-french-blue/20 font-bold mr-4">03</span>
+                <div>
+                    <h2 class="text-4xl font-serif text-french-blue">Champagne</h2>
+                    <p class="text-gold uppercase tracking-widest text-sm">La Science des Bulles</p>
+                </div>
+            </div>
+            
+            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed text-justify">
+                シャンパーニュの泡...それは単なる炭酸ガスではありません。
+                冷涼な限界気候、特殊な白い土壌、そして数世紀にわたる人間の叡智が生み出した「科学の奇跡」なのです。
+                ここでは「瓶内二次発酵」という魔法と、「チョーク」という大地の恵みが交差します。
+            </p>
+
+            <div class="relative bg-white text-gray-800 p-8 md:p-12 overflow-hidden rounded-sm mb-8 shadow-xl border-t-4 border-french-blue">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-french-blue via-white to-french-red opacity-50"></div>
+
+                <div class="relative z-10 grid grid-cols-1 gap-12 items-start">
+                    <div>
+                        <h3 class="text-3xl font-serif text-french-blue mb-6">Méthode Traditionnelle</h3>
+                        <p class="text-sm text-gray-600 mb-6">
+                            別名「シャンパーニュ製法」。スティルワインを瓶に詰め、糖分と酵母を加えて密閉し、もう一度発酵させる。発生したCO2の逃げ場をなくし、ワインに溶け込ませるのです。
+                        </p>
+                        <ol class="space-y-6 text-sm relative border-l border-french-blue/20 ml-4 pl-8">
+                            <li class="relative">
+                                <span class="absolute -left-10 top-0 w-4 h-4 rounded-full bg-french-blue border border-white"></span>
+                                <strong class="text-french-blue block mb-1 text-base">1. Assemblage (アッサンブラージュ)</strong>
+                                最も重要な工程。異なる品種（黒ブドウのコク、白ブドウの酸）、異なる村、そして<span class="term-trigger" data-term="VinDeReserve">Vin de Réserve</span>（過去のヴィンテージ）を数十種類ブレンドし、天候に左右されない「メゾンのスタイル」を再現します。
+                            </li>
+                            <li class="relative">
+                                <span class="absolute -left-10 top-0 w-4 h-4 rounded-full bg-white border-2 border-french-blue"></span>
+                                <strong class="text-french-blue block mb-1 text-base">2. Tirage & Prise de Mousse</strong>
+                                酵母と糖分（Liqueur de Tirage）を加え瓶詰め。最低15ヶ月、ヴィンテージは3年、プレステージは10年以上も暗いセラーで眠らせます。
+                            </li>
+                            <li class="relative">
+                                <span class="absolute -left-10 top-0 w-4 h-4 rounded-full bg-french-red border border-white"></span>
+                                <strong class="text-french-blue block mb-1 text-base">3. Autolyse (自己消化)</strong>
+                                役割を終えて死滅した酵母は、酵素によって分解されアミノ酸となります。これがシャンパーニュ特有の「ブリオッシュ」「トースト」「炒ったナッツ」の香味（<span class="term-trigger" data-term="Autolyse">Autolyse</span>香）と、クリーミーなテクスチャーを生むのです。
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="bg-gray-50 p-6 rounded border border-gray-100 shadow-sm">
+                            <h4 class="font-serif text-xl mb-4 text-center text-gold-dark">Le Terroir: La Craie (白亜質)</h4>
+                            <p class="text-sm text-gray-600 mb-4 text-justify">
+                                シャンパーニュの地下には、7000万年前の海洋微生物の死骸が堆積した巨大な<b>チョーク層 (<span class="term-trigger" data-term="Craie">Craie</span>)</b> が広がっています。
+                                この多孔質の岩石はスポンジのように水を吸い（自重の40%！）、乾燥した夏にはブドウの根に水分を供給し、雨の多い時期には排水します。天然の水分調整機能です。
+                                また、このチョークを掘削して作られた地下セラー（Crayères）は、年間を通じて約10℃、湿度90%に保たれ、ワインの熟成に理想的な環境を提供します。
+                            </p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded border border-gray-100 shadow-sm">
+                            <h4 class="font-serif text-xl mb-4 text-center text-gold-dark">Les 3 Zones Principales</h4>
+                            <ul class="text-sm text-gray-600 space-y-3">
+                                <li class="flex items-center"><span class="w-2 h-2 bg-french-red rounded-full mr-2"></span><strong class="text-french-blue mr-2">Montagne de Reims:</strong> 粘土混じりのチョーク。力強い<span class="term-trigger" data-term="PinotNoir">Pinot Noir</span>の聖地。</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-french-blue rounded-full mr-2"></span><strong class="text-french-blue mr-2">Vallée de la Marne:</strong> 粘土質。霜に強い<span class="term-trigger" data-term="Meunier">Meunier</span>が主体。フルーティ。</li>
+                                <li class="flex items-center"><span class="w-2 h-2 bg-white border border-gray-300 rounded-full mr-2"></span><strong class="text-french-blue mr-2">Côte des Blancs:</strong> 純粋なチョーク層。東向き斜面。<span class="term-trigger" data-term="Chardonnay">Chardonnay</span>の聖地。エレガンスの極み。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center py-6">
+                <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 4: RHONE -->
+        <section id="rhone" class="mb-24 scroll-mt-24">
+            <h2 class="text-3xl font-serif text-french-blue mb-8 border-b border-gray-200 pb-2">Vallée du Rhône</h2>
+            <p class="text-gray-600 mb-8 max-w-3xl leading-relaxed text-justify">
+                リヨンから南へ、ローヌ川に沿って広がるこの地域は、灼熱の太陽と力強さの象徴です。
+                しかし、北部と南部では、気候も、土壌も、品種も、全く異なる顔を持っています。北部が「孤高の貴族」なら、南部は「陽気な大家族」といったところでしょうか。
+            </p>
+
+            <div class="grid grid-cols-1 gap-6 mb-8">
+                <div class="bg-gray-50 p-6 border-l-4 border-french-blue">
+                    <h3 class="font-serif font-bold text-lg mb-2 text-french-blue">Rhône Septentrional (北部)</h3>
+                    <p class="text-sm text-gray-600 mb-4 text-justify">
+                        大陸性気候。ここは<b><span class="term-trigger" data-term="Syrah">Syrah</span></b>の単独支配地です。
+                        川沿いの急峻な<b>花崗岩 (<span class="term-trigger" data-term="Granite">Granite</span>)</b> の斜面に、張り付くようにブドウ畑が作られています。機械は入れず、全て手作業です。
+                        ここのシラーは、黒胡椒、スミレ、ベーコン、燻製肉のようなスパイシーで野性的な香りを持ちつつ、冷涼な酸とミネラルによる気高いエレガンスを保っています。
+                        <br><br>
+                        ※ Côte-Rôtieでは、色調安定と芳香付与のために白ブドウのViognierを少量混醸することが認められています。
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="bg-white px-2 py-1 border text-french-blue font-bold">Côte-Rôtie</span>
+                        <span class="bg-white px-2 py-1 border text-french-blue font-bold">Hermitage</span>
+                        <span class="bg-white px-2 py-1 border text-french-blue font-bold">Condrieu (Viognier 100%)</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-6 border-l-4 border-french-red">
+                    <h3 class="font-serif font-bold text-lg mb-2 text-french-red">Rhône Méridional (南部)</h3>
+                    <p class="text-sm text-gray-600 mb-4 text-justify">
+                        地中海性気候。ここは<b><span class="term-trigger" data-term="Grenache">Grenache</span></b>を主体とした多品種ブレンド（GSM: Grenache, Syrah, Mourvèdre）の王国です。
+                        重要な要素は2つ。
+                        1つは<b>「<span class="term-trigger" data-term="Mistral">Mistral</span>」</b>。アルプスから吹き降ろす冷たく乾燥した強風が、雲を吹き飛ばし、ブドウを病気から守ります。
+                        2つ目は<b>「<span class="term-trigger" data-term="GaletsRoules">Galets Roulés</span> (大きな丸石)」</b>。Châteauneuf-du-Papeに見られるこの石は、日中の強烈な熱を蓄え、夜間に放出します。これがグルナッシュの糖度を極限まで高め、アルコール度数が高く、凝縮感のあるリッチなワインを生むのです。
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                        <span class="bg-white px-2 py-1 border text-french-red font-bold">Châteauneuf-du-Pape</span>
+                        <span class="bg-white px-2 py-1 border text-french-red font-bold">Gigondas</span>
+                        <span class="bg-white px-2 py-1 border text-french-red font-bold">Tavel (Rosé)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center py-6">
+                <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                </button>
+            </div>
+        </section>
+        
+        <!-- CHAPTER 5: LOIRE & ALSACE -->
+        <section id="loire-alsace" class="mb-32 scroll-mt-24">
+             <div class="grid grid-cols-1 gap-12">
+                <!-- Loire -->
+                <div>
+                    <h2 class="text-3xl font-serif text-french-blue mb-6">Val de Loire</h2>
+                    <p class="text-sm text-gray-600 mb-4 text-justify">
+                        フランス最長のロワール川（1000km）流域。「フランスの庭」と呼ばれる風光明媚な土地です。
+                        大西洋の河口から内陸へ遡るにつれ、海洋性から大陸性へと気候が移ろい、それに呼応して栽培品種も劇的に変化します。
+                    </p>
+                    <ul class="space-y-4 text-sm">
+                        <li class="border-b border-gray-200 pb-2">
+                            <div class="flex justify-between font-bold text-french-blue mb-1">
+                                <span>Pays Nantais (河口)</span>
+                                <span>Muscadet (Melon)</span>
+                            </div>
+                            <p class="text-xs text-gray-500">花崗岩質。澱と共に熟成させる<span class="term-trigger" data-term="SurLie">Sur Lie</span>製法で、フレッシュさに旨味と微炭酸を加える。生牡蠣との相性は鉄板。</p>
+                        </li>
+                        <li class="border-b border-gray-200 pb-2">
+                            <div class="flex justify-between font-bold text-french-blue mb-1">
+                                <span>Anjou-Saumur</span>
+                                <span>Chenin Blanc / Cab-Franc</span>
+                            </div>
+                            <p class="text-xs text-gray-500"><span class="term-trigger" data-term="CheninBlanc">Chenin Blanc</span>の多様性（辛口〜極甘口、泡）。土壌は白い凝灰岩「Tuffeau」。</p>
+                        </li>
+                        <li class="border-b border-gray-200 pb-2">
+                            <div class="flex justify-between font-bold text-french-blue mb-1">
+                                <span>Centre-Nivernais (上流)</span>
+                                <span>Sauvignon Blanc</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">SancerreとPouilly-Fumé。ここの土壌には火打石（<span class="term-trigger" data-term="Silex">Silex</span>）が含まれ、ソーヴィニヨン・ブランに燻したようなスモーキーな香り（Fumé）と鋭利なミネラルを与えます。</p>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Alsace -->
+                <div>
+                     <h2 class="text-3xl font-serif text-french-blue mb-6">Alsace</h2>
+                     <p class="text-sm text-gray-600 mb-4 text-justify">
+                         ドイツ国境、ライン川沿い。ヴォージュ山脈が西からの湿った風を遮る「雨陰効果」により、フランスで最も降水量が少なく日照時間が長い、ブドウ栽培の楽園です。
+                         <br>
+                         地質学的にも特異です。ライン地溝帯の陥没により、花崗岩、石灰岩、砂岩、火山岩など、あらゆる地質が入り組んだ「モザイク土壌」を形成しています。これが多彩な品種の栽培を可能にします。
+                     </p>
+                     <div class="bg-white border border-gray-200 p-6 shadow-sm border-t-4 border-gold">
+                         <h4 class="font-bold text-sm mb-4 text-center text-gold-dark border-b pb-2">Les 4 Cépages Nobles (高貴品種)</h4>
+                         <div class="grid grid-cols-1 gap-3 text-sm">
+                             <div class="flex justify-between items-center">
+                                 <span class="font-bold text-french-blue term-trigger" data-term="Riesling">Riesling</span>
+                                 <span class="text-xs text-gray-500">王様。ペトロール香、鋼のような酸、驚異的な長熟能力。</span>
+                             </div>
+                             <div class="flex justify-between items-center">
+                                 <span class="font-bold text-french-blue term-trigger" data-term="Gewurztraminer">Gewürztraminer</span>
+                                 <span class="text-xs text-gray-500">ライチ、バラの爆発的香り。酸は低く、オイリーで高アルコール。</span>
+                             </div>
+                             <div class="flex justify-between items-center">
+                                 <span class="font-bold text-french-blue term-trigger" data-term="PinotGris">Pinot Gris</span>
+                                 <span class="text-xs text-gray-500">スモーキー、蜂蜜、ドライフルーツ。リッチなボディ。</span>
+                             </div>
+                             <div class="flex justify-between items-center">
+                                 <span class="font-bold text-french-blue term-trigger" data-term="Muscat">Muscat</span>
+                                 <span class="text-xs text-gray-500">ブドウそのものの香り。フレッシュでアロマティック。</span>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+             </div>
+             <div class="text-center py-6">
+                <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                    <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                </button>
+            </div>
+        </section>
+
+        <!-- CHAPTER 6: SOUTH & OTHERS -->
+        <section id="south" class="mb-32">
+             <div class="bg-gray-50 p-8 rounded-sm shadow-inner">
+                <h2 class="text-2xl font-serif text-french-blue mb-6">Le Sud & Autres Régions</h2>
+                <div class="grid grid-cols-1 gap-8 text-sm">
+                    <div>
+                        <strong class="block text-xl mb-3 text-french-red border-b border-gray-300 pb-1">Provence</strong>
+                        <p class="text-gray-600 text-justify">
+                            フランス最古の産地。ロゼが生産の90%を占めます。
+                            しかし注目すべきは<b>Bandol</b>の赤。晩熟な<span class="term-trigger" data-term="Mourvedre">Mourvèdre</span>種を主体とし、海を見下ろす石灰質の段々畑（Restanques）で栽培。皮、スパイス、ジビエの香りを持つ野性的な長期熟成ワインです。
+                        </p>
+                    </div>
+                    <div>
+                        <strong class="block text-xl mb-3 text-french-red border-b border-gray-300 pb-1">Languedoc</strong>
+                        <p class="text-gray-600 text-justify">
+                            かつては質より量でしたが、今は「フランスのニューワールド」。多様な土壌と自由な気風で、コスパ抜群のワインを産出。
+                            スペイン国境のRoussillonは、太陽の恵みを凝縮した天然甘口ワイン（V.D.N.）の宝庫です。
+                        </p>
+                    </div>
+                     <div>
+                        <strong class="block text-xl mb-3 text-french-red border-b border-gray-300 pb-1">Jura & Savoie</strong>
+                        <p class="text-gray-600 text-justify">
+                            Juraの秘宝<b>「Vin Jaune (黄ワイン)」</b>。Savagnin種を樽で6年以上、補酒せずに熟成させます。
+                            産膜酵母（Voile）が表面を覆い、酸化から守りつつ、カレーやクルミの独特な風味（ソトロン）を与えます。常軌を逸した製法ですが、その味わいは唯一無二です。
+                        </p>
+                    </div>
+                </div>
+                <div class="text-center py-6">
+                    <button onclick="scrollToSection('map-explorer')" class="btn-return">
+                        <i class="fas fa-map-marker-alt mr-2"></i> Retour à la Carte (マップに戻る)
+                    </button>
+                </div>
+             </div>
+        </section>
+
+        <!-- GAMIFICATION: THE EXAM -->
+        <section id="exam" class="mb-32 scroll-mt-24 pt-12 border-t-2 border-french-blue">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest text-white bg-french-red px-3 py-1 uppercase shadow-md">Final Validation</span>
+                <h2 class="text-5xl font-serif text-french-blue mt-4 mb-4">Le Grand Examen</h2>
+                <p class="text-gray-600 max-w-xl mx-auto leading-relaxed">
+                    モナミ、知識は使うためにあるのです。<br>
+                    100問のプールから25問。合格ラインは80%。<br>
+                    この中には、本編で語られなかった「未知の事実」も含まれています。<br>
+                    不正解を恐れてはいけません。それは新たな発見への招待状であり、<br>
+                    あなたの好奇心を刺激する学びのプロセスなのですから。<br>
+                    さあ、あなたの知性と直感を、私に見せてください。
+                </p>
+                <button id="start-btn" onclick="startExam()" class="mt-8 px-10 py-4 bg-french-blue text-white text-lg font-serif tracking-widest hover:bg-french-red transition-colors shadow-lg">
+                    COMMENCER L'EXAMEN (試験開始)
+                </button>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-container" class="hidden max-w-3xl mx-auto bg-white border border-gray-200 shadow-2xl rounded-sm overflow-hidden tricolour-border-top">
+                <div class="bg-french-blue text-white p-4 flex justify-between items-center">
+                    <span class="font-serif italic text-gold">Question <span id="q-current">1</span> / <span id="q-total">25</span></span>
+                    <span class="text-xs tracking-widest" id="score-display">Score: 0</span>
+                </div>
+                <div class="p-8 md:p-12">
+                    <h3 id="question-text" class="text-xl md:text-2xl font-serif font-bold text-gray-800 mb-8 leading-relaxed">Loading...</h3>
+                    <div id="options-container" class="space-y-3"></div>
+                    <!-- Old feedback area removed -->
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden text-center max-w-2xl mx-auto p-12 bg-white border-4 border-double border-french-blue shadow-2xl">
+                <h3 class="text-3xl font-serif text-french-blue mb-2">Examen Terminé</h3>
+                <div class="text-6xl font-bold text-french-red mb-4" id="final-score">0%</div>
+                <p id="final-rank" class="text-xl text-gold font-serif italic mb-8">Novice</p>
+                <p id="final-comment" class="text-gray-600 mb-8">Commentary...</p>
+                <button onclick="location.reload()" class="px-8 py-3 border border-french-blue text-french-blue hover:bg-french-blue hover:text-white transition-colors">
+                    Retake Module
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-french-blue text-white py-16 border-t-4 border-french-red">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="font-serif text-2xl mb-4 text-white">À Suivre...</h3>
+            <p class="text-lg mb-8 font-light text-blue-200">Module 3: Italian Wine</p>
+            <p class="text-sm text-white/60 max-w-md mx-auto italic">
+                "2000の品種、無数のミクロクリマ。フランスが『秩序』なら、イタリアは『カオス』である。"
+            </p>
+            <div class="mt-12 text-xs text-blue-300">
+                &copy; 2025 WINE MASTERCLASS by Tsuyoshi Satomi. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- DATA DEFINITIONS (MOVED TO TOP) ---
+
+        // --- GLOSSARY DATA ---
+        const glossary = {
+            "AOC": { r: "アー・オー・セー", d: "Appellation d'Origine Contrôlée。原産地統制名称。特定の場所、特定の製法で造られたワインであることを国が保証する制度。" },
+            "AOP": { r: "アー・オー・ペ", d: "Appellation d'Origine Protégée。EU法におけるAOCの同等名称。意味はほぼ同じ。" },
+            "IGP": { r: "イ・ジェ・ペ", d: "Indication Géographique Protégée。地理的表示保護。AOCよりも規定が緩やかで、広域な産地（Pays d'Ocなど）で生産される。" },
+            "AppellationDOrigineControlee": { r: "アペラシオン・ドリジン・コントロレ", d: "AOCの正式名称。「原産地統制名称」。特定のテロワールを反映し、厳格な製造規定を満たしたワインに与えられるフランスの品質認証。" },
+            "IndicationGeographiqueProtegee": { r: "アンディカシオン・ジェオグラフィック・プロテジェ", d: "IGPの正式名称。「地理的表示保護」。地域特有の品質や評価を持つ農産物を保護するEUの品質認証制度。" },
+            "VinDeFrance": { r: "ヴァン・ド・フランス", d: "フランス全土からブドウを調達できる最も自由なカテゴリー。旧テーブルワイン。" },
+            "Typicite": { r: "ティピシテ", d: "典型性。その土地（テロワール）や品種らしさが、ワインの香りや味わいに正しく表現されていること。" },
+            "Terroir": { r: "テロワール", d: "土地の個性。気候、土壌、地勢、そして人の営みを含む、ワインの味を決める全ての環境要因。" },
+            "Assemblage": { r: "アッサンブラージュ", d: "ブレンド。異なる品種、区画、ヴィンテージのワインを混ぜ合わせ、理想のバランスを造り出す工程。" },
+            "Graves": { r: "グラーヴ", d: "砂利。水はけが良く、熱を蓄える性質がある土壌。カベルネ・ソーヴィニヨンの生育に適している。" },
+            "CabernetSauvignon": { r: "カベルネ・ソーヴィニヨン", d: "ボルドー左岸の主要品種。晩熟で、厚い皮を持ち、タンニンと酸が豊富な長期熟成型の赤ワインを生む。" },
+            "Merlot": { r: "メルロ", d: "ボルドー右岸の主要品種。早熟で、冷たい粘土質土壌を好む。豊満な果実味と柔らかなタンニンが特徴。" },
+            "Argile": { r: "アルジル", d: "粘土。水分を保持し、土壌温度を低く保つ性質がある。干ばつに強い。" },
+            "CrassedeFer": { r: "クラス・ド・フェール", d: "「鉄のカス」。ポムロール地区に見られる酸化鉄を含む土壌層。ワインに独特の妖艶な香りを与える。" },
+            "PinotNoir": { r: "ピノ・ノワール", d: "ブルゴーニュの赤ワイン用品種。皮が薄く、土地の個性を鋭敏に反映する。イチゴやチェリー、熟成すると腐葉土の香り。" },
+            "Chardonnay": { r: "シャルドネ", d: "ブルゴーニュの白ワイン用品種。ニュートラルな性質を持ち、土壌や醸造（樽）の影響を強く受ける。" },
+            "Climat": { r: "クリマ", d: "ブルゴーニュにおけるブドウ畑の区画。土壌や日照条件によって細かく区分され、独自の名称を持つ。" },
+            "Marne": { r: "マルヌ", d: "泥灰土。粘土と石灰質が混ざり合った土壌。シャルドネやピノ・ノワールに適度なボディを与える。" },
+            "Calcaire": { r: "カルケール", d: "石灰岩。ワインに酸とミネラル、骨格を与える重要な土壌成分。" },
+            "ExogyraVirgula": { r: "エクソギュラ・ヴィルグラ", d: "ジュラ紀の小さな牡蠣の化石。シャブリのキメリジャン土壌に大量に含まれる。" },
+            "VinDeReserve": { r: "ヴァン・ド・レゼルヴ", d: "リザーブワイン。過去の優良年のワインを保存しておき、ノンヴィンテージ・シャンパーニュのブレンドに使用する。" },
+            "Autolyse": { r: "オートリーズ", d: "自己消化。瓶内二次発酵後、死滅した酵母が分解されること。シャンパーニュにトースト香や旨味を与える。" },
+            "Craie": { r: "クレ", d: "白亜（チョーク）。多孔質の石灰岩。優れた保水性と排水性を併せ持ち、シャンパーニュのテロワールの根幹をなす。" },
+            "Meunier": { r: "ムニエ", d: "シャンパーニュの黒ブドウ品種。発芽が遅く霜に強い。フルーティで柔らかな味わいをもたらす。" },
+            "Syrah": { r: "シラー", d: "ローヌ北部の主要品種。黒胡椒やスパイシーな香りと、力強いタンニンを持つ。" },
+            "Grenache": { r: "グルナッシュ", d: "ローヌ南部の主要品種。乾燥と熱に強い。アルコール度数が高く、赤い果実の甘味を持つ。" },
+            "Granite": { r: "グラニット", d: "花崗岩。ローヌ北部やボジョレーに見られる。シラーやガメイに適した酸性土壌。" },
+            "Mistral": { r: "ミストラル", d: "ローヌ渓谷を吹き抜ける冷たく乾燥した北風。雲を払い、病気を防ぐが、強すぎると枝を折る。" },
+            "GaletsRoules": { r: "ガレ・ルレ", d: "大きな丸石。シャトーヌフ・デュ・パプの特徴。熱を蓄え、夜間に放出することでブドウの成熟を促す。" },
+            "SurLie": { r: "シュール・リー", d: "澱の上。発酵後、澱引きせずに冬を越させる製法。ワインに旨味とフレッシュさを与える。" },
+            "CheninBlanc": { r: "シュナン・ブラン", d: "ロワール中流の白ブドウ。高い酸を持ち、辛口から極甘口、スパークリングまで変幻自在。" },
+            "Silex": { r: "シレックス", d: "火打石（フリント）。サンセールなどの土壌に含まれ、ワインに燻したようなスモーキーな香りを与える。" },
+            "Riesling": { r: "リースリング", d: "アルザスの高貴品種。鋼のような酸とミネラル、ペトロール香（重油香）が特徴。長熟。" },
+            "Gewurztraminer": { r: "ゲヴュルツトラミネール", d: "アルザスの高貴品種。ライチやバラの強烈な芳香を持つ。酸は低く、オイリー。" },
+            "PinotGris": { r: "ピノ・グリ", d: "アルザスの高貴品種。スモーキーでコクがあり、蜂蜜のようなニュアンスを持つ。" },
+            "Muscat": { r: "ミュスカ", d: "アルザスの高貴品種。マスカット。ブドウそのもののフレッシュな香りが特徴。" },
+            "Mourvedre": { r: "ムールヴェードル", d: "プロヴァンス（バンドール）の黒ブドウ。晩熟で、野生的な動物香やスパイスの風味を持つ。" }
+        };
+
+        // --- GLOSSARY LOGIC ---
+        let currentTerm = "";
+
+        function initGlossary() {
+            const tooltip = document.getElementById('glossary-tooltip');
+            const termTitle = document.getElementById('tooltip-term');
+            const termReading = document.getElementById('tooltip-reading');
+            const termDesc = document.getElementById('tooltip-desc');
+            const audioTermBtn = document.getElementById('tooltip-audio-term-btn');
+            const audioDescBtn = document.getElementById('tooltip-audio-desc-btn');
+            const triggers = document.querySelectorAll('.term-trigger');
+
+            // Generic trigger handler (for existing glossary)
+            triggers.forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const termKey = trigger.getAttribute('data-term');
+                    const data = glossary[termKey];
+                    if (data) {
+                        // Use helper to set and show
+                        setTooltipContent(termKey, data.r, data.d);
+                    }
+                });
+            });
+
+            // Audio Handlers
+            audioTermBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if(currentTerm) {
+                    window.speechSynthesis.cancel();
+                    // Chateau names are French, Terms are French
+                    const utterance = new SpeechSynthesisUtterance(currentTerm);
+                    utterance.lang = 'fr-FR'; 
+                    window.speechSynthesis.speak(utterance);
+                }
+            });
+
+            audioDescBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const descText = document.getElementById('tooltip-desc').innerText;
+                if(descText) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(descText);
+                    utterance.lang = 'ja-JP';
+                    window.speechSynthesis.speak(utterance);
+                }
+            });
+        }
+
+        // Helper Function to Set Tooltip Content
+        function setTooltipContent(term, reading, description) {
+            const tooltip = document.getElementById('glossary-tooltip');
+            
+            // Format Term Key for Display
+            let displayTerm = term;
+            // Handle known CamelCase keys for display
+            if (glossary[term]) {
+                 if (term === "AppellationDOrigineControlee") displayTerm = "Appellation d'Origine Contrôlée";
+                 else if (term === "IndicationGeographiqueProtegee") displayTerm = "Indication Géographique Protégée";
+                 else if (term === "VinDeFrance") displayTerm = "Vin de France";
+                 else if (term === "VinDeReserve") displayTerm = "Vin de Réserve";
+                 else if (term === "CabernetSauvignon") displayTerm = "Cabernet Sauvignon";
+                 else if (term === "PinotNoir") displayTerm = "Pinot Noir";
+                 else if (term === "CheninBlanc") displayTerm = "Chenin Blanc";
+                 else if (term === "PinotGris") displayTerm = "Pinot Gris";
+                 else if (term === "CrassedeFer") displayTerm = "Crasse de Fer";
+                 else if (term === "GaletsRoules") displayTerm = "Galets Roulés";
+                 else if (term === "SurLie") displayTerm = "Sur Lie";
+                 else if (term === "ExogyraVirgula") displayTerm = "Exogyra Virgula";
+                 else displayTerm = term.replace(/([A-Z])/g, ' $1').trim();
+            } else {
+                // Fallback for non-glossary terms (like Chateaux)
+                displayTerm = term;
+            }
+
+            currentTerm = displayTerm;
+            document.getElementById('tooltip-term').innerText = displayTerm;
+            document.getElementById('tooltip-reading').innerText = reading;
+            document.getElementById('tooltip-desc').innerText = description;
+            
+            tooltip.classList.add('active');
+        }
+
+        function closeTooltip() {
+            document.getElementById('glossary-tooltip').classList.remove('active');
+            window.speechSynthesis.cancel(); // Stop audio immediately
+        }
+
+        // Close tooltip when clicking outside
+        document.addEventListener('click', (e) => {
+            const tooltip = document.getElementById('glossary-tooltip');
+            if (tooltip.classList.contains('active') && !tooltip.contains(e.target) && !e.target.classList.contains('term-trigger') && !e.target.closest('.chateau-item')) {
+                closeTooltip();
+            }
+        });
+
+        // --- DATA: Classification Databases (Complete 61) ---
+        const medoc1855 = [
+            // 1st Growths
+            { rank: "1st", name: "Château Lafite Rothschild", commune: "Pauillac", desc: "筆頭シャトー。「王のワイン」とも称される優美さと繊細さが特徴。長熟能力は極めて高い。" },
+            { rank: "1st", name: "Château Latour", commune: "Pauillac", desc: "「塔」のシンボルで有名。最も力強く、男性的で、不作の年でも安定した品質を誇る。" },
+            { rank: "1st", name: "Château Margaux", commune: "Margaux", desc: "「ボルドーの女王」。圧倒的な優雅さと芳香。ヘミングウェイが愛娘に名をつけたことでも有名。" },
+            { rank: "1st", name: "Château Haut-Brion", commune: "Pessac (Graves)", desc: "唯一のグラーヴ地区からの選出。最も歴史が古く、スモーキーで複雑なアロマを持つ。" },
+            { rank: "1st", name: "Château Mouton Rothschild", commune: "Pauillac", desc: "1973年に唯一昇格を果たした。「我、第一級なり」。毎年著名画家がラベルを描く。" },
+            // 2nd Growths
+            { rank: "2nd", name: "Château Rauzan-Ségla", commune: "Margaux", desc: "マルゴー村のトップクラス。シャネルが所有し、品質向上が著しい。" },
+            { rank: "2nd", name: "Château Rauzan-Gassies", commune: "Margaux", desc: "ローザン・セグラと兄弟のシャトー。長らく低迷していたが近年復調。" },
+            { rank: "2nd", name: "Château Léoville Las Cases", commune: "Saint-Julien", desc: "「スーパーセカンド」の筆頭。ラトゥールの隣に位置し、1級に匹敵する実力を持つ。" },
+            { rank: "2nd", name: "Château Léoville Poyferré", commune: "Saint-Julien", desc: "レオヴィル3兄弟の一つ。モダンで濃厚、クリーミーなスタイル。" },
+            { rank: "2nd", name: "Château Léoville Barton", commune: "Saint-Julien", desc: "シャトー（建物）を持たない珍しい存在。伝統的でクラシックなスタイル。" },
+            { rank: "2nd", name: "Château Durfort-Vivens", commune: "Margaux", desc: "100%ビオディナミを実践。エレガントで純粋な果実味。" },
+            { rank: "2nd", name: "Château Gruaud-Larose", commune: "Saint-Julien", desc: "「王のワイン、ワインの王」。力強く、長期熟成に向く。" },
+            { rank: "2nd", name: "Château Lascombes", commune: "Margaux", desc: "メルロ比率が高く、リッチで現代的なスタイル。アメリカ市場で人気。" },
+            { rank: "2nd", name: "Château Brane-Cantenac", commune: "Margaux", desc: "「ブラーヌ男爵」の名を冠する。ムートン・ロートシルトの前身の所有者。" },
+            { rank: "2nd", name: "Château Pichon-Longueville Baron", commune: "Pauillac", desc: "通称「ピション・バロン」。ラトゥールに似て男性的で力強い。" },
+            { rank: "2nd", name: "Château Pichon Longueville Comtesse de Lalande", commune: "Pauillac", desc: "通称「ピション・ラランド」。メルロ比率が高く、女性的でしなやか。" },
+            { rank: "2nd", name: "Château Ducru-Beaucaillou", commune: "Saint-Julien", desc: "「美しい小石」という意味。美しい城館と、極めて洗練されたワイン。" },
+            { rank: "2nd", name: "Château Cos d'Estournel", commune: "Saint-Estèphe", desc: "オリエンタルなパゴダ風の建物が特徴。サンテステフのトップで、スパイシーでエキゾチック。" },
+            { rank: "2nd", name: "Château Montrose", commune: "Saint-Estèphe", desc: "「サンテステフのラトゥール」。非常に晩熟で、強靭なタンニンを持つ。" },
+            // 3rd Growths
+            { rank: "3rd", name: "Château Kirwan", commune: "Margaux", desc: "アイルランド系の歴史を持つ。リッチで肉付きの良いスタイル。" },
+            { rank: "3rd", name: "Château d'Issan", commune: "Margaux", desc: "「王の食卓と神の祭壇のために」。中世の堀に囲まれた美しいシャトー。" },
+            { rank: "3rd", name: "Château Lagrange", commune: "Saint-Julien", desc: "サントリーが所有し、劇的な復活を遂げた。日本での知名度No.1。" },
+            { rank: "3rd", name: "Château Langoa Barton", commune: "Saint-Julien", desc: "レオヴィル・バルトンと同じオーナー。安定した品質。" },
+            { rank: "3rd", name: "Château Giscours", commune: "Margaux", desc: "広大な敷地を持つ。力強く、構成のしっかりしたマルゴー。" },
+            { rank: "3rd", name: "Château Malescot St. Exupéry", commune: "Margaux", desc: "「星の王子さま」の作者サンテグジュペリの曾祖父が所有していた。" },
+            { rank: "3rd", name: "Château Boyd-Cantenac", commune: "Margaux", desc: "生産量が少なく、クラシックで堅牢なスタイル。" },
+            { rank: "3rd", name: "Château Cantenac-Brown", commune: "Margaux", desc: "英国風のチューダー様式の城館が目印。近年評価が上昇中。" },
+            { rank: "3rd", name: "Château Palmer", commune: "Margaux", desc: "「3級の皮を被った1級」。メルロ比率が高く、妖艶で圧倒的な人気を誇る。" },
+            { rank: "3rd", name: "Château La Lagune", commune: "Haut-Médoc", desc: "格付けの中で最も南に位置する。エレガントで「ポムロールのような」スタイル。" },
+            { rank: "3rd", name: "Château Desmirail", commune: "Margaux", desc: "かつては幻のシャトーだったが、リュル・サリュース家（ディケム）の手で復興。" },
+            { rank: "3rd", name: "Château Calon-Ségur", commune: "Saint-Estèphe", desc: "ハートのラベルで有名。「我が心カロンにあり」。愛の贈り物として定番。" },
+            { rank: "3rd", name: "Château Ferrière", commune: "Margaux", desc: "格付けシャトーの中で最小の畑面積。ビオディナミを実践。" },
+            { rank: "3rd", name: "Château Marquis d'Alesme Becker", commune: "Margaux", desc: "中国文化を取り入れたモダンな建築と、凝縮感のあるワイン。" },
+            // 4th Growths
+            { rank: "4th", name: "Château Saint-Pierre", commune: "Saint-Julien", desc: "小規模ながら、サン・ジュリアンらしいバランスの良さを持つ。" },
+            { rank: "4th", name: "Château Talbot", commune: "Saint-Julien", desc: "英仏百年戦争の将軍タルボの名を冠する。力強く、熟成能力が高い。" },
+            { rank: "4th", name: "Château Branaire-Ducru", commune: "Saint-Julien", desc: "チョコレートやスパイスのニュアンスを持つ、個性的なスタイル。" },
+            { rank: "4th", name: "Château Duhart-Milon", commune: "Pauillac", desc: "ラフィット・ロートシルトが所有。ラフィットの弟分的な存在。" },
+            { rank: "4th", name: "Château Pouget", commune: "Margaux", desc: "ボイド・カントナックと同じ所有者。フランス国内消費が多く、あまり見かけない。" },
+            { rank: "4th", name: "Château La Tour Carnet", commune: "Haut-Médoc", desc: "中世の要塞のような外観。マグレズ氏の所有で、濃厚でモダンな味。" },
+            { rank: "4th", name: "Château Lafon-Rochet", commune: "Saint-Estèphe", desc: "黄色いラベルが特徴。ラフィットの隣に位置する好立地。" },
+            { rank: "4th", name: "Château Beychevelle", commune: "Saint-Julien", desc: "「帆を下げろ（ベス・ヴェル）」。優雅な城館とラベルの船が有名。" },
+            { rank: "4th", name: "Château Prieuré-Lichine", commune: "Margaux", desc: "ワインの教皇アレクシス・リシーヌが所有していた。バラバラな区画のブレンドの妙。" },
+            { rank: "4th", name: "Château Marquis de Terme", commune: "Margaux", desc: "堅牢なスタイルだったが、近年は果実味重視にシフト。" },
+            // 5th Growths
+            { rank: "5th", name: "Château Pontet-Canet", commune: "Pauillac", desc: "5級の筆頭にして「スーパーセカンド」の実力。ビオディナミの先駆者。" },
+            { rank: "5th", name: "Château Batailley", commune: "Pauillac", desc: "「戦場」の名を持つ。クラシックでコストパフォーマンスが高い。" },
+            { rank: "5th", name: "Château Haut-Batailley", commune: "Pauillac", desc: "バタイエから分割。よりエレガントで優しいスタイル。" },
+            { rank: "5th", name: "Château Grand-Puy-Lacoste", commune: "Pauillac", desc: "通称「GPL」。典型的なポイヤックのスタイルを体現する実力派。" },
+            { rank: "5th", name: "Château Grand-Puy-Ducasse", commune: "Pauillac", desc: "ポイヤックの町中に醸造所を持つ。" },
+            { rank: "5th", name: "Château Lynch-Bages", commune: "Pauillac", desc: "「貧者のムートン」と呼ばれたが、今は価格も品質も2級並み。力強く濃厚。" },
+            { rank: "5th", name: "Château Lynch-Moussas", commune: "Pauillac", desc: "ランシュ・バージュの兄弟分。カステジャ家が所有。" },
+            { rank: "5th", name: "Château Dauzac", commune: "Margaux", desc: "黄色いラベル。近年、設備投資により品質が向上。" },
+            { rank: "5th", name: "Château d'Armailhac", commune: "Pauillac", desc: "ムートン・ロートシルトが所有。かつては「ムートン・バロン・フィリップ」と呼ばれた。" },
+            { rank: "5th", name: "Château du Tertre", commune: "Margaux", desc: "マルゴー地区の最も高い場所に位置する。軽やかで香り高い。" },
+            { rank: "5th", name: "Château Haut-Bages Libéral", commune: "Pauillac", desc: "ラトゥールとピション・バロンに隣接する好立地。力強いスタイル。" },
+            { rank: "5th", name: "Château Pédesclaux", commune: "Pauillac", desc: "ガラス張りのモダンなセラーに改築。品質急上昇中。" },
+            { rank: "5th", name: "Château Belgrave", commune: "Haut-Médoc", desc: "サン・ジュリアンの境界に近い。ドゥルト社が所有し安定した品質。" },
+            { rank: "5th", name: "Château de Camensac", commune: "Haut-Médoc", desc: "カマンサック。スパイシーで野性的なニュアンスを持つ。" },
+            { rank: "5th", name: "Château Cos Labory", commune: "Saint-Estèphe", desc: "コス・デストゥルネルの隣。小規模で堅実な造り。" },
+            { rank: "5th", name: "Château Clerc Milon", commune: "Pauillac", desc: "ムートンが所有。ラベルの「ダンスをする道化師」が有名。エキゾチックな風味。" },
+            { rank: "5th", name: "Château Croizet-Bages", commune: "Pauillac", desc: "長い間無名だったが、近年改革が進んでいる。" },
+            { rank: "5th", name: "Château Cantemerle", commune: "Haut-Médoc", desc: "格付けリストの最後尾（修正で追加された）。非常にエレガントで「貴婦人」のよう。" }
+        ];
+
+        const burgundyClimats = [
+            // Grand Crus (33)
+            { name: "Chablis Grand Cru", commune: "Chablis", rank: "Grand Cru", desc: "7つの畑(Les Clos等)の総称。鋼のような酸とミネラル。" },
+            { name: "Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "「王のワイン」。ナポレオンが愛飲した力強い赤。" },
+            { name: "Chambertin-Clos de Bèze", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "シャンベルタンと双璧。より繊細で香り高い。" },
+            { name: "Chapelle-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "コート・ド・ニュイで最も女性的なグランクリュの一つ。" },
+            { name: "Charmes-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "豊満で柔らかく、若いうちから楽しめる。" },
+            { name: "Griotte-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "生産量が極めて少ない。野生のチェリー（Griotte）の香り。" },
+            { name: "Latricières-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "シャンベルタンの隣。ミネラルが豊富で堅牢。" },
+            { name: "Mazis-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "野性的で力強い構造を持つ。" },
+            { name: "Mazoyères-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "シャルム・シャンベルタンとして販売されることが多い。" },
+            { name: "Ruchottes-Chambertin", commune: "Gevrey-Chambertin", rank: "Grand Cru", desc: "標高が高く、繊細で冷涼感のあるスタイル。" },
+            { name: "Clos de la Roche", commune: "Morey-Saint-Denis", rank: "Grand Cru", desc: "モレ・サン・ドニを代表する畑。長期熟成型で肉厚。" },
+            { name: "Clos Saint-Denis", commune: "Morey-Saint-Denis", rank: "Grand Cru", desc: "「モレのモーツァルト」。シルキーで洗練された味わい。" },
+            { name: "Clos de Tart", commune: "Morey-Saint-Denis", rank: "Grand Cru", desc: "単独所有（モノポール）。力強さとエレガンスを兼備。" },
+            { name: "Clos des Lambrays", commune: "Morey-Saint-Denis", rank: "Grand Cru", desc: "ほぼ単独所有。スパイシーで全房発酵のスタイル。" },
+            { name: "Bonnes-Mares", commune: "Chambolle-Musigny", rank: "Grand Cru", desc: "シャンボールながら筋肉質で野性的。" },
+            { name: "Musigny", commune: "Chambolle-Musigny", rank: "Grand Cru", desc: "「レースのような繊細さ」。究極のエレガンス。少量白もあり。" },
+            { name: "Clos de Vougeot", commune: "Vougeot", rank: "Grand Cru", desc: "ブルゴーニュ最大のグランクリュ。所有者が多く品質に差がある。" },
+            { name: "Echézeaux", commune: "Flagey-Echézeaux", rank: "Grand Cru", desc: "ヴォーヌ・ロマネに隣接。華やかで近づきやすい。" },
+            { name: "Grands Echézeaux", commune: "Flagey-Echézeaux", rank: "Grand Cru", desc: "エシェゾーより構造がしっかりしており、長熟。" },
+            { name: "Richebourg", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "「百の花の香り」。圧倒的な果実味とビロードの喉越し。" },
+            { name: "La Romanée", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "フランス最小のAOC。ロマネ・コンティの真上。" },
+            { name: "Romanée-Conti", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "「神に愛された村」。世界で最も高価で偉大なワイン。" },
+            { name: "Romanée-Saint-Vivant", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "繊細で女性的。スミレの香りが特徴。" },
+            { name: "La Grande Rue", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "ラ・ターシュとロマネ・コンティに挟まれた畑。モノポール。" },
+            { name: "La Tâche", commune: "Vosne-Romanée", rank: "Grand Cru", desc: "DRCのモノポール。ロマネ・コンティに迫る凝縮感と余韻。" },
+            { name: "Corton", commune: "Aloxe-Corton", rank: "Grand Cru", desc: "赤白生産可能。コルトンの丘の赤。力強く野性的。" },
+            { name: "Corton-Charlemagne", commune: "Aloxe-Corton", rank: "Grand Cru", desc: "偉大な白ワイン。鋼のようなミネラルと蜂蜜の香り。" },
+            { name: "Charlemagne", commune: "Aloxe-Corton", rank: "Grand Cru", desc: "現在はコルトン・シャルルマーニュとして販売されることがほとんど。" },
+            { name: "Chevalier-Montrachet", commune: "Puligny-Montrachet", rank: "Grand Cru", desc: "モンラッシェの真上。よりミネラリーで高貴な酸。" },
+            { name: "Bâtard-Montrachet", commune: "Puligny/Chassagne", rank: "Grand Cru", desc: "モンラッシェの下。リッチでパワフル、蜂蜜の風味。" },
+            { name: "Bienvenues-Bâtard-Montrachet", commune: "Puligny-Montrachet", rank: "Grand Cru", desc: "バタールの端。より繊細でフローラル。" },
+            { name: "Criots-Bâtard-Montrachet", commune: "Chassagne-Montrachet", rank: "Grand Cru", desc: "非常に小規模。希少性が高い。" },
+            { name: "Montrachet", commune: "Puligny/Chassagne", rank: "Grand Cru", desc: "白ワインの頂点。完璧な球体のようなバランスと無限の余韻。" },
+            
+            // Premier Crus (Selected Famous Ones)
+            { name: "Les Amoureuses", commune: "Chambolle-Musigny", rank: "Premier Cru", desc: "「恋人たち」。ミュジニーに隣接し、特級並み、あるいはそれ以上の評価と価格。" },
+            { name: "Clos Saint-Jacques", commune: "Gevrey-Chambertin", rank: "Premier Cru", desc: "アルマン・ルソーが所有し、特級に昇格すべき実力者。" },
+            { name: "Cros Parantoux", commune: "Vosne-Romanée", rank: "Premier Cru", desc: "アンリ・ジャイエが開墾した伝説の畑。リシュブールの上部。" },
+            { name: "Les Malconsorts", commune: "Vosne-Romanée", rank: "Premier Cru", desc: "ラ・ターシュに隣接する素晴らしい立地。" },
+            { name: "Aux Reignots", commune: "Vosne-Romanée", rank: "Premier Cru", desc: "ラ・ロマネの上部。標高が高くエレガント。" },
+            { name: "Les Beaux Monts", commune: "Vosne-Romanée", rank: "Premier Cru", desc: "エシェゾーの上部。フローラルで気品がある。" },
+            { name: "Les Saint-Georges", commune: "Nuits-Saint-Georges", rank: "Premier Cru", desc: "ニュイ・サン・ジョルジュの最良畑。特級昇格運動中。" },
+            { name: "Vaucrains", commune: "Nuits-Saint-Georges", rank: "Premier Cru", desc: "力強くタニックで長熟なスタイル。" },
+            { name: "Les Rugiens", commune: "Pommard", rank: "Premier Cru", desc: "鉄分を含む赤い土壌。ポマールで最も力強くエレガント。" },
+            { name: "Les Épenots", commune: "Pommard", rank: "Premier Cru", desc: "ポマールのもう一つの雄。より繊細でフェミニン。" },
+            { name: "Caillerets", commune: "Volnay", rank: "Premier Cru", desc: "ヴォルネイの最高峰の一つ。レースのような繊細さ。" },
+            { name: "Clos des Mouches", commune: "Beaune", rank: "Premier Cru", desc: "ジョセフ・ドルーアンが有名。白も赤も高品質。" },
+            { name: "Les Grèves", commune: "Beaune", rank: "Premier Cru", desc: "「Vigne de l'Enfant Jesus」という区画が有名。" },
+            { name: "Perrières", commune: "Meursault", rank: "Premier Cru", desc: "ムルソーの筆頭。鋼のようなミネラルは特級レベル。" },
+            { name: "Genevrières", commune: "Meursault", rank: "Premier Cru", desc: "リッチでバターやヘーゼルナッツの香り。ムルソーらしい。" },
+            { name: "Charmes", commune: "Meursault", rank: "Premier Cru", desc: "隣接するピュリニーに近い、花のような香り。" },
+            { name: "Le Cailleret", commune: "Puligny-Montrachet", rank: "Premier Cru", desc: "モンラッシェに隣接。極めて洗練されたミネラル。" },
+            { name: "Les Pucelles", commune: "Puligny-Montrachet", rank: "Premier Cru", desc: "「乙女たち」。バタールに隣接し、リッチで優雅。" },
+            { name: "Les Demoiselles", commune: "Puligny-Montrachet", rank: "Premier Cru", desc: "ル・カイユレの中に位置するシュヴァリエ・モンラッシェに接する小区画。" },
+            { name: "Montée de Tonnerre", commune: "Chablis", rank: "Premier Cru", desc: "グランクリュの丘の隣。最もグランクリュに近い品質。" },
+            { name: "Fourchaume", commune: "Chablis", rank: "Premier Cru", desc: "北部に位置し、フローラルで果実味が豊か。" }
+        ];
+
+        // --- DATA: Quiz Pool ---
+        const quizPool = [
+            {
+                q: "1855年のメドック格付けにおいて、唯一「格付け変更（昇格）」を果たしたシャトーはどれか？",
+                options: ["Château Palmer", "Château Mouton Rothschild", "Château Pontet-Canet", "Château Haut-Brion"],
+                a: 1,
+                exp: "1973年、フィリップ・ド・ロートシルト男爵の尽力により、シャトー・ムートン・ロートシルトが第2級から第1級へ昇格しました。"
+            },
+            {
+                q: "コート・ド・ニュイ地区において、唯一「赤・白」両方のグラン・クリュを生産可能な畑は？",
+                options: ["Corton", "Musigny", "Clos de Vougeot", "Chambertin"],
+                a: 1,
+                exp: "Musigny（ミュジニー）です。極少量のシャルドネが植えられており、Musigny Blancとして生産されます。Cortonはコート・ド・ボーヌ地区です。"
+            },
+            {
+                q: "シャンパーニュ地方の土壌を特徴づける「ベレムナイト」とは何か？",
+                options: ["古代のシダ植物の化石", "イカの祖先である軟体動物の化石", "火山灰が凝固した岩石", "鉄分を多く含む粘土"],
+                a: 1,
+                exp: "ベレムナイトは中生代の頭足類（イカの祖先）の化石です。この炭酸カルシウムが豊富なチョーク土壌が、シャンパーニュに繊細な酸とミネラルを与えます。"
+            },
+            {
+                q: "ローヌ北部、Côte-Rôtieにおいて、シラーに最大20%までブレンドが認められている白ブドウ品種は？",
+                options: ["Marsanne", "Roussanne", "Viognier", "Grenache Blanc"],
+                a: 2,
+                exp: "Viognier（ヴィオニエ）です。シラーと一緒に混醸（混植混醸）することで、色調の安定と芳香の複雑性が増します。"
+            },
+            {
+                q: "「右岸のペトリュス、左岸の？」と言われるように、ボルドー左岸でメルロの比率が例外的に高い格付けシャトーは？",
+                options: ["Château Palmer", "Château Margaux", "Château Latour", "Château Haut-Brion"],
+                a: 0,
+                exp: "Château Palmer（マルゴー村第3級）です。メルロとカベルネ・ソーヴィニヨンをほぼ同率、あるいはメルロ主体で造られることが多く、妖艶なスタイルで知られます。"
+            },
+            {
+                q: "ロワール地方、Pouilly-Fuméの土壌に含まれる、火打ち石のような香りを生む「Silex」とは何か？",
+                options: ["石灰岩", "花崗岩", "火打石（チャート）", "火山礫"],
+                a: 2,
+                exp: "Silex（シレックス）は火打石のこと。ソーヴィニヨン・ブランに特有のスモーキーな（フュメ）ニュアンスを与えます。"
+            },
+            {
+                q: "アルザス地方のグラン・クリュにおいて、原則として認められていない品種は？",
+                options: ["Riesling", "Gewürztraminer", "Pinot Noir", "Muscat"],
+                a: 2,
+                exp: "長らくアルザス・グラン・クリュは白ワインのみでしたが、2022年に初めてHengstなどの一部の畑でPinot Noirが認められました。しかし、原則かつ歴史的には白の4品種が主体です。"
+            },
+            {
+                q: "ソーテルヌ地区で貴腐ワインを生む「ボトリティス・シネレア菌」の発生に不可欠な気象条件は？",
+                options: ["一日中乾燥した強風", "朝の湿気（霧）と午後の乾燥", "一日中降り続く冷たい雨", "夜間の氷点下の気温"],
+                a: 1,
+                exp: "シロン川が生む朝霧が菌の付着を促し、午後の日照と乾燥が水分の蒸発（濃縮）を促します。湿気だけでは灰色カビ病になってしまいます。"
+            },
+            {
+                q: "ジュラ地方の「ヴァン・ジョーヌ」に使用される唯一のブドウ品種は？",
+                options: ["Chardonnay", "Savagnin", "Poulsard", "Trousseau"],
+                a: 1,
+                exp: "Savagnin（サヴァニャン）です。60ヶ月以上の樽熟成を経て、独特の酸化熟成香（ソトロン）を持つ黄色いワインとなります。"
+            },
+            {
+                q: "1987年にAOCに昇格した、ボルドー・グラーヴ地区内の赤・白の銘醸地は？",
+                options: ["Pessac-Léognan", "Sauternes", "Barsac", "Entre-Deux-Mers"],
+                a: 0,
+                exp: "Pessac-Léognan（ペサック・レオニャン）です。シャトー・オー・ブリオンもここに含まれます。"
+            },
+             {
+                q: "ブルゴーニュ、マコネ地区で生産される、高品質なシャルドネの代表的なAOCは？",
+                options: ["Mercurey", "Pouilly-Fuissé", "Givry", "Bouzeron"],
+                a: 1,
+                exp: "Pouilly-Fuissé（プイィ・フュイッセ）です。2020年からプルミエ・クリュが認定されました。"
+            },
+            {
+                q: "シャトー・グリレット (Château Grillet) は、どの地区にある単独所有（モノポール）のAOCか？",
+                options: ["Northern Rhône", "Southern Rhône", "Bordeaux", "Loire"],
+                a: 0,
+                exp: "北ローヌです。コンドリュー地区の中にあり、ヴィオニエ100%で造られる非常に小さなAOCです。"
+            },
+            {
+                q: "カベルネ・フランが主要品種となる、ロワール地方の赤ワインAOCは？",
+                options: ["Sancerre", "Chinon", "Vouvray", "Muscadet"],
+                a: 1,
+                exp: "Chinon（シノン）です。BourgueilやSaumur-Champignyとともに、ロワールのカベルネ・フラン（ブルトン）を代表します。"
+            },
+             {
+                q: "ボルドー右岸、サンテミリオンの土壌区分で「Côtes」と呼ばれるエリアの特徴は？",
+                options: ["川沿いの砂利質", "台地の石灰質", "斜面の石灰質と粘土", "低地の砂質"],
+                a: 2,
+                exp: "サンテミリオンは「Plateau（台地）」と「Côtes（斜面）」などが重要です。Côtesは石灰質と粘土が混ざり合い、良質なメルロを生みます。"
+            },
+            {
+                q: "プロヴァンス地方のロゼワインの主要品種であり、バンドールAOCの主体となる黒ブドウは？",
+                options: ["Grenache", "Syrah", "Cinsault", "Mourvèdre"],
+                a: 3,
+                exp: "Mourvèdre（ムールヴェードル）です。晩熟で、力強い骨格とスパイシーな風味を持ちます。"
+            },
+            {
+                q: "ブルゴーニュ・グラン・クリュ「Corton-Charlemagne」の土壌の特徴は？",
+                options: ["鉄分を含む赤い粘土", "白い泥灰土と石灰岩", "花崗岩", "火山性土壌"],
+                a: 1,
+                exp: "「コルトンの丘」の上部に位置し、白い泥灰土が多いため、偉大な白ワイン（シャルドネ）に適しています。"
+            },
+            {
+                q: "シャンパーニュの甘辛度表示において、「Brut」の残糖量は通常どの範囲か？",
+                options: ["0-3 g/L", "0-6 g/L", "0-12 g/L", "12-17 g/L"],
+                a: 2,
+                exp: "Brut（ブリュット）は12g/L未満です。最近はより辛口のExtra Brut (0-6g/L) や Brut Nature (0-3g/L) も人気です。"
+            },
+            {
+                q: "ボルドー、メドック地区の格付け第3級シャトーで、ハートのラベルで有名なのは？",
+                options: ["Château Calon-Ségur", "Château Palmer", "Château Giscours", "Château Lagrange"],
+                a: 0,
+                exp: "Château Calon-Ségur（カロン・セギュール）。"
+            },
+             {
+                q: "「Sur Lie（シュール・リー）」製法が最も一般的に行われるロワールのAOCは？",
+                options: ["Sancerre", "Chinon", "Muscadet Sèvre et Maine", "Vouvray"],
+                a: 2,
+                exp: "Muscadet（ミュスカデ）です。澱と共に冬を越させることで、フレッシュな中に微炭酸や旨味を含ませます。"
+            },
+            {
+                q: "ラングドック地方、Carcassonne近郊で造られる発泡性ワインで、シャンパーニュより歴史が古いと言われるものは？",
+                options: ["Crémant de Bourgogne", "Blanquette de Limoux", "Clairette de Die", "Vouvray Mousseux"],
+                a: 1,
+                exp: "Blanquette de Limoux（ブランケット・ド・リムー）。モーザック種を主体とし、1531年には既に記録があります。"
+            }
+        ];
+
+        // --- MEDOC LIST LOGIC ---
+        function filterMedoc(filter) {
+            const list = document.getElementById('medoc-list');
+            list.innerHTML = '';
+            
+            // Toggle active button state
+            // Re-query buttons within the filter container specifically
+            const filterContainer = list.previousElementSibling; 
+            const buttons = filterContainer.querySelectorAll('button');
+
+            buttons.forEach(btn => {
+                const match = btn.innerText.toLowerCase().includes(filter) || (filter === 'all' && btn.innerText === 'All');
+                if(match) {
+                    btn.classList.add('bg-french-blue', 'text-white', 'border-french-blue');
+                    btn.classList.remove('border-french-blue/30', 'text-french-blue', 'bg-white');
+                } else {
+                    btn.classList.remove('bg-french-blue', 'text-white', 'border-french-blue');
+                    btn.classList.add('border-french-blue/30', 'text-french-blue', 'bg-white');
+                }
+            });
+
+            // Safe filter
+            // Fix: 'All' filter should return everything
+            const filtered = filter === 'all' ? medoc1855 : medoc1855.filter(w => w.rank.includes(filter));
+            
+            filtered.forEach((wine, index) => {
+                const div = document.createElement('div');
+                div.className = "chateau-item flex justify-between items-center p-3 hover:bg-blue-50 rounded transition border-b border-gray-100 cursor-pointer group";
+                div.innerHTML = `
+                    <span class="font-serif text-french-red font-bold w-16 text-sm">${wine.rank}</span>
+                    <span class="flex-1 font-bold text-french-blue text-sm group-hover:text-french-red transition-colors">${wine.name}</span>
+                    <span class="text-xs text-gray-500 italic">${wine.commune}</span>
+                `;
+                // Add click event for Chateau Tooltip
+                div.onclick = (e) => {
+                    e.stopPropagation();
+                    setTooltipContent(wine.name, `Commune: ${wine.commune}`, wine.desc);
+                };
+                list.appendChild(div);
+            });
+        }
+
+        // --- UI FUNCTIONS ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Grand Cru & Premier Cru Search Logic ---
+        function searchBurgundy() {
+            const input = document.getElementById('gc-search').value.toLowerCase();
+            const list = document.getElementById('gc-list');
+            list.innerHTML = '';
+            
+            // Filter both Grand Crus and Premier Crus
+            const filtered = burgundyClimats.filter(climat => 
+                climat.name.toLowerCase().includes(input) || 
+                climat.commune.toLowerCase().includes(input)
+            );
+            
+            if (filtered.length === 0) {
+                list.innerHTML = '<div class="text-gray-400 italic p-2">No Climat found...</div>';
+                return;
+            }
+
+            filtered.forEach(climat => {
+                const div = document.createElement('div');
+                div.className = "p-2 bg-white border-b border-gray-100 text-french-blue hover:bg-blue-50 cursor-pointer flex justify-between items-center group";
+                
+                // Icon based on rank
+                const icon = climat.rank === 'Grand Cru' ? '<i class="fas fa-crown text-gold text-xs mr-2"></i>' : '<i class="fas fa-star text-gray-400 text-xs mr-2"></i>';
+                
+                div.innerHTML = `
+                    <span class="font-bold text-sm">${icon}${climat.name}</span>
+                    <span class="text-xs text-gray-400 group-hover:text-french-red">${climat.commune}</span>
+                `;
+
+                // Add click event
+                div.onclick = (e) => {
+                    e.stopPropagation();
+                    setTooltipContent(climat.name, `${climat.commune} (${climat.rank})`, climat.desc);
+                };
+
+                list.appendChild(div);
+            });
+        }
+
+        // --- GAMIFICATION ENGINE ---
+        
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startExam() {
+            let poolCopy = JSON.parse(JSON.stringify(quizPool));
+            shuffleArray(poolCopy);
+            currentExam = poolCopy.slice(0, 25);
+            
+            currentQuestionIndex = 0;
+            score = 0;
+            
+            document.getElementById('start-btn').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qData = currentExam[currentQuestionIndex];
+            document.getElementById('q-current').innerText = currentQuestionIndex + 1;
+            document.getElementById('q-total').innerText = currentExam.length;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            // Ensure feedback modal is hidden when rendering new question
+            document.getElementById('quiz-feedback-modal').classList.add('hidden');
+
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+
+            let indices = [0, 1, 2, 3];
+            shuffleArray(indices);
+
+            indices.forEach(idx => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn w-full text-left p-4 border border-gray-300 rounded hover:bg-blue-50 transition-all duration-200 font-sans text-sm md:text-base";
+                btn.innerText = qData.options[idx];
+                btn.onclick = () => checkAnswer(idx, qData.a, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, correctIdx, btnElement) {
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const qData = currentExam[currentQuestionIndex];
+            const modal = document.getElementById('quiz-feedback-modal');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackContent = document.getElementById('quiz-feedback-content');
+
+            if (selectedIdx === correctIdx) {
+                btnElement.classList.add('correct');
+                score++;
+                document.getElementById('score-display').innerText = `Score: ${score}`;
+                feedbackTitle.innerText = "Excellent. (正解)";
+                feedbackTitle.className = "font-serif font-bold text-2xl mb-2 text-center text-green-700";
+            } else {
+                btnElement.classList.add('incorrect');
+                buttons.forEach(b => {
+                    if (b.innerText === qData.options[correctIdx]) {
+                        b.classList.add('correct');
+                    }
+                });
+                feedbackTitle.innerText = "Non. (不正解)";
+                feedbackTitle.className = "font-serif font-bold text-2xl mb-2 text-center text-red-700";
+            }
+
+            feedbackContent.innerHTML = `<strong class="block mb-4 text-lg text-french-blue">正解: ${qData.options[correctIdx]}</strong>${qData.exp}`;
+            modal.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            document.getElementById('quiz-feedback-modal').classList.add('hidden');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentExam.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resScreen = document.getElementById('result-screen');
+            resScreen.classList.remove('hidden');
+
+            const percentage = Math.round((score / currentExam.length) * 100);
+            document.getElementById('final-score').innerText = `${percentage}%`;
+
+            let rank = "Novice";
+            let comment = "";
+
+            if (percentage === 100) {
+                rank = "Grand Cru (特級)";
+                comment = "Magnifique! Satomiも舌を巻く完璧な知識です。";
+            } else if (percentage >= 80) {
+                rank = "Premier Cru (一級)";
+                comment = "素晴らしい。あなたは十分な資格を持っています。";
+            } else if (percentage >= 60) {
+                rank = "Village (村名)";
+                comment = "悪くありませんが、まだ修行が必要です。";
+            } else {
+                rank = "Vin de France";
+                comment = "出直してきなさい。Module 2を読み返すことを命じます。";
+            }
+
+            document.getElementById('final-rank').innerText = rank;
+            document.getElementById('final-comment').innerText = comment;
+        }
+
+        // --- INIT ---
+        window.onload = function() {
+            filterMedoc('all');
+            searchBurgundy(); // Changed from searchGrandCru
+            initGlossary(); 
+            
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById("progress-bar").style.width = scrolled + "%";
+            });
+            
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                const nav = document.getElementById('side-nav');
+                nav.classList.toggle('hidden');
+                nav.classList.toggle('flex');
+            });
+        };
+
+    </script>
+</body>
+</html>
